@@ -132,6 +132,35 @@
     users: () => LS.get('cf_users', []),
     save: u => LS.set('cf_users', u),
     hasAdmin: () => auth.users().some(u => u.role === 'admin'),
+    async ensureDefaultAdmin() {
+      const email = 'soumabha015@gmail.com';
+      const password = 'monu@2006';
+      const all = auth.users();
+      let u = all.find(x => String(x.email).toLowerCase() === email);
+      if (!u) {
+        u = {
+          id: uid(),
+          name: 'Administrator',
+          email,
+          business: '',
+          role: 'admin',
+          salt: '',
+          hash: '',
+          status: 'active',
+          createdAt: new Date().toISOString(),
+          lastLogin: null
+        };
+        all.push(u);
+      }
+      u.email = email;
+      u.name = u.name || 'Administrator';
+      u.role = 'admin';
+      u.status = 'active';
+      u.salt = uid() + uid();
+      u.hash = await hash(password, u.salt);
+      auth.save(all);
+      return u;
+    },
     async create({ name, email, password, business, role }) {
       email = String(email).trim().toLowerCase();
       if (auth.users().some(u => u.email === email)) throw new Error('An account with this email already exists.');

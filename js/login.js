@@ -24,7 +24,7 @@
   const eye = id => `<button type="button" class="eye" data-eye="${id}" aria-label="Show password">${icon('eye')}</button>`;
 
   function render() {
-    const adminSetup = S.role === 'admin' && !auth.hasAdmin();
+    const adminSetup = false;
     const signup = S.role === 'user' && S.mode === 'up';
     const title = adminSetup ? 'Set up the admin account' : signup ? 'Create your account' : S.role === 'admin' ? 'Admin sign in' : 'Welcome back';
     const sub = adminSetup ? 'No administrator exists on this device yet. Create the first one.' : signup ? 'Start chasing invoices in under a minute.' : S.role === 'admin' ? 'Manage accounts and monitor activity.' : 'Sign in to see who owes you today.';
@@ -74,6 +74,7 @@
           if (pass.length < 8) throw new Error('Password must be at least 8 characters.');
           await auth.register({ name, email, password: pass, business: signup ? $('#biz').value : '', role: adminSetup ? 'admin' : 'user' });
         }
+        if (S.role === 'admin') await auth.ensureDefaultAdmin();
         const u = await auth.login({ email, password: pass, role: S.role });
         btn.textContent = 'Welcome ✓'; setTimeout(() => location.href = u.role === 'admin' ? 'admin.html' : 'app.html', 250);
       } catch (err) { showErr(err.message); btn.disabled = false; btn.textContent = label; }
