@@ -1,0 +1,59 @@
+/* Login — blue→teal sky, fine wave lines, light glass card */
+body.lg{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate;color:#fff;background:#1d4ed8}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(60% 55% at 12% 8%,#1e3a8a 0%,transparent 70%),
+  radial-gradient(55% 60% at 95% 100%,#5eead4 0%,transparent 65%),
+  radial-gradient(50% 50% at 70% 10%,#60a5fa 0%,transparent 70%),
+  linear-gradient(135deg,#1e40af 0%,#2f7fd6 40%,#4fb8d9 72%,#6ee7c9 100%)}
+.waves{position:absolute;inset:-5% -5%;width:110%;height:110%}
+.waves path{fill:none;stroke:#fff;stroke-width:1;opacity:.17}
+.waves g{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-24px,14px)}}
+.band{position:absolute;left:0;right:0;top:66%;height:26px;transform:skewY(-3deg);background:linear-gradient(90deg,transparent,rgba(196,148,255,.55) 35%,rgba(129,230,255,.55) 70%,transparent);filter:blur(1px);opacity:.75}
+.lg-top{display:flex;align-items:center;justify-content:space-between;padding:20px 32px}
+.lg-top .logo-a{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;letter-spacing:.02em;text-transform:uppercase}
+.lg-top .logo{width:34px;height:34px;border-radius:10px}
+.glassbtn{height:40px;padding:0 18px;font-size:13.5px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(10px)}
+.glassbtn:hover{background:rgba(255,255,255,.3);box-shadow:none;border-color:#fff}
+.lg-main{display:flex;align-items:center;justify-content:center;padding:20px 18px;position:relative}
+.lg-foot{text-align:center;padding:18px;font-size:12.5px;color:rgba(255,255,255,.8)}
+
+/* card — scoped light palette so it stays readable on any theme */
+.lcard{--surface:#fff;--surface-2:#f4f7fb;--ink:#0b1730;--ink-2:#334155;--muted:#64748b;--line:#e3e9f2;--brand:#2563eb;--brand-soft:#e8f0ff;--brand-ink:#1d4ed8;--bad:#e11d48;--bad-soft:#ffe8ee;
+  width:100%;max-width:440px;padding:36px;border-radius:30px;color:var(--ink);background:rgba(255,255,255,.92);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 40px 90px -20px rgba(8,25,80,.55),0 0 0 8px rgba(255,255,255,.12);animation:rise .6s cubic-bezier(.2,.7,.2,1)}
+.lcard h1{font-size:30px;letter-spacing:-.03em;font-weight:800;line-height:1.1}
+.lcard .sub{color:var(--muted);margin:8px 0 22px}
+.lcard .seg{width:100%;margin-bottom:24px;background:#eef2f8}
+.lcard .seg button{flex:1;justify-content:center;padding:10px}
+.lcard .seg button.on{box-shadow:0 2px 8px rgba(16,24,40,.12)}
+.lcard .input{background:#fff;border-color:#dbe3ef}
+.lcard .input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.lcard .btn.primary{background:#0b1730;box-shadow:0 10px 26px rgba(11,23,48,.35);color:#fff}
+.lcard .btn.primary:hover{background:#12254d;filter:none;box-shadow:0 14px 34px rgba(11,23,48,.45)}
+.lcard .switch{text-align:center;color:var(--muted);margin-top:20px;font-size:13.5px}
+.lcard .switch button{color:#2563eb;font-weight:700;background:none;border:0}
+.lcard .alert{display:none;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bad-soft);color:var(--bad);font-weight:550;font-size:13px;margin-bottom:16px}
+.lcard .alert.show{display:flex;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.meter{display:flex;gap:5px;margin-top:8px}.meter i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .2s}
+.meter.s1 i:nth-child(-n+1){background:#ef4444}.meter.s2 i:nth-child(-n+2){background:#f59e0b}.meter.s3 i:nth-child(-n+3){background:#10b981}.meter.s4 i{background:#059669}
+.lcard .notice{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:12.5px;margin-top:18px}
+.lcard .notice svg{margin-top:1px}
+
+/* floating chips */
+.chip-f{position:absolute;display:none;align-items:center;gap:13px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(14px);box-shadow:0 20px 50px -12px rgba(8,25,80,.5);animation:bob 7s ease-in-out infinite}
+.chip-f i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.25);flex:none}
+.chip-f b{display:block;font-size:14px}.chip-f span{font-size:12.5px;color:rgba(255,255,255,.85)}
+.chip-f strong{font-size:17px;font-weight:800;margin-left:10px}
+.chip-f.c1{left:max(24px,calc(50% - 620px));top:24%}
+.chip-f.c2{left:max(24px,calc(50% - 560px));bottom:17%;animation-delay:-3.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (min-width:1150px){.chip-f{display:flex}}
+@media (max-width:520px){.lg-top{padding:16px 18px}.lcard{padding:26px 22px;border-radius:26px}}
+
+/* engraved portrait: low-opacity figure at the right, fading into the sky */
+.portrait{position:absolute;left:calc(50% + 40px);bottom:-4%;height:104vh;max-height:1100px;width:auto;opacity:.6;filter:drop-shadow(0 0 1px rgba(20,40,120,.5));pointer-events:none;user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(0deg,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(0deg,transparent 0,#000 18%);mask-composite:intersect;animation:portraitIn 1.4s ease both}
+@keyframes portraitIn{from{opacity:0;transform:translateY(18px)}to{opacity:.6;transform:none}}
+@media (max-width:1000px){.portrait{opacity:.3;height:70vh;left:auto;right:-16%}}
+@media (max-width:560px){.portrait{display:none}}
