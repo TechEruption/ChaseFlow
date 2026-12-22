@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ChaseFlow — Invoice Payment Chaser
 
 Track unpaid invoices, see who owes you what, and send polite-to-firm reminders by email or WhatsApp.
@@ -49,3 +50,6 @@ App, admin and login pages are `noindex`.
 - Message templates: defaults in `js/app.js` (`TPL`); users edit the text when sending.
 - Currency list: `js/app.js` (`cur_` in `setup`).
 - Before deploying, delete the `.claude` folder (local preview config only).
+=======
+# ChaseFlow
+>>>>>>> fb72880b6782b428af4306ae64005f2f5f722c81
