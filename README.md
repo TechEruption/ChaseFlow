@@ -1,14 +1,10 @@
 <<<<<<< HEAD
 # ChaseFlow — Invoice Payment Chaser
 
-Track unpaid invoices, see who owes you what, and send polite-to-firm reminders by email or WhatsApp.
-Pure static site: **no backend, no build step, no dependencies.**
+https://chase-flow.netlify.app/
+Use it and stay tension free
 
-## Deploy to Netlify
-1. Go to https://app.netlify.com/drop
-2. Drag this whole folder onto the page. Done.
 
-(Or connect a Git repo — `netlify.toml` already sets the publish directory to the root.)
 
 ## Pages
 | File | Purpose |
